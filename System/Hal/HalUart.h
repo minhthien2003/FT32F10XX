@@ -38,6 +38,17 @@ typedef struct
 }HUART;
 
 
+typedef struct
+{
+	GPIO_TypeDef* txPort;
+	uint16_t u16TxPin;
+	GPIO_TypeDef* rxPort;
+	uint16_t u16RxPin;
+}UARTPin;
+
+
+
+
 /***************************************************************************************************
  * [Function Declaration]
  **************************************************************************************************/

@@ -25,6 +25,10 @@ static USART_TypeDef* const UART_INSTANCE[] = {
 
 static HUART CONFIG[UART_CH_NUM];
 
+static UARTPin UART_PIN[] = 
+{
+    {GPIOB, GPIO_Pin_2, GPIOB, GPIO_Pin_3},
+};
 
 
 
@@ -72,10 +76,6 @@ void HalUART_Init(HUART* pCfg)
 }
 
 
-void GPIOUartInit();
-{
-    
-}
 
 void USART1_IRQHandler(void)
 {
@@ -116,4 +116,85 @@ PRIVATE void _Rx_Handler(void)
 	CommRx.Qin = ((CommRx.Qin + 1) % MAX_SCUBE_LENGTH);
 
 }
+
+#if 0
+
+void HalUART_SendData(en_UART_Channel ch, uint16_t data)
+{
+	UART_SendByte(UART_INSTANCE[ch], data);
+}
+
+uint16_t HalUART_RecvData(en_UART_Channel ch)
+{
+	return UART_ReceiveByte(UART_INSTANCE[ch]);
+}
+
+
+void USARTy_IRQHandler(void)
+{
+  if(USART_GetITStatus(USARTy, USART_IT_RXNE) != RESET)
+  {
+    /* Read one byte from the receive data register */
+    RxBuffer1[RxCounter1++] = USART_ReceiveData(USARTy);
+
+    if(RxCounter1 == NbrOfDataToRead1)
+    {
+      /* Disable the USARTy Receive interrupt */
+      USART_ITConfig(USARTy, USART_IT_RXNE, DISABLE);
+    }
+  }
+  
+  if(USART_GetITStatus(USARTy, USART_IT_TXE) != RESET)
+  {   
+    /* Write one byte to the transmit data register */
+    USART_SendData(USARTy, TxBuffer1[TxCounter1++]);
+
+    if(TxCounter1 == NbrOfDataToTransfer1)
+    {
+      /* Disable the USARTy Transmit interrupt */
+      USART_ITConfig(USARTy, USART_IT_TXE, DISABLE);
+    }    
+  }
+}
+
+
+typedef struct
+{
+	UINT8	buffer[MAX_LENGTH];
+	UINT16	Qin, Qout;
+}queue;
+queue		CommRx;
+queue		CommTx;
+
+
+//======================
+//	Interrupt
+//===================
+ void _Tx_Handler(void)
+{
+#if defined UART_CH_BLE
+	//while (CommTx.Qout != CommTx.Qin)
+	if (CommTx.Qout != CommTx.Qin)
+	{
+		//DBG_PRINTF("%02X ", CommTx.buffer[CommTx.Qout]);
+		HalUART_SendData(UART_CH_BLE, CommTx.buffer[CommTx.Qout]);
+		CommTx.Qout = ((CommTx.Qout + 1) % MAX_LENGTH);
+	}
+	else
+	{
+		HalUART_DisableIRQ(UART_CH_BLE, UART_IRQ_TX);
+	}
+#endif
+}
+
+ void _Rx_Handler(void)
+{
+#if defined UART_CH_BLE
+	CommRx.buffer[CommRx.Qin] = HalUART_RecvData(UART_CH_BLE);
+	CommRx.Qin = ((CommRx.Qin + 1) % MAX_LENGTH);
+#endif
+}
+
+
+#endif
 
