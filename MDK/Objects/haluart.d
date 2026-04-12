@@ -29,3 +29,4 @@
 .\objects\haluart.o: ..\System\Csp\inc\FT32f10x_usart.h
 .\objects\haluart.o: ..\System\Csp\inc\FT32f10x_wwdg.h
 .\objects\haluart.o: ..\System\Csp\inc\misc.h
+.\objects\haluart.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

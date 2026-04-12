@@ -133,9 +133,7 @@ void PendSV_Handler(void)
   * @retval None
   */
 #ifndef RTE_CMSIS_RTOS_RTX
-void SysTick_Handler(void)
-{
-}
+
 #endif
 /******************************************************************************/
 /*                 FT32F10x Peripherals Interrupt Handlers                   */

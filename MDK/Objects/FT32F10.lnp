@@ -6,6 +6,9 @@
 ".\objects\main.o"
 ".\objects\halgpio.o"
 ".\objects\haluart.o"
+".\objects\hali2c.o"
+".\objects\haltimer.o"
+".\objects\haladc.o"
 ".\objects\ft32f10x_adc.o"
 ".\objects\ft32f10x_bkp.o"
 ".\objects\ft32f10x_can.o"
@@ -29,6 +32,10 @@
 ".\objects\ft32f10x_usart.o"
 ".\objects\ft32f10x_wwdg.o"
 ".\objects\misc.o"
+".\objects\devcomm.o"
+".\objects\devgpio.o"
+".\objects\devtimer.o"
+".\objects\devadc.o"
 --strict --scatter ".\Objects\FT32F10.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

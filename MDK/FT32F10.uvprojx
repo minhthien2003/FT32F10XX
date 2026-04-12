@@ -314,7 +314,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>1</Optim>
+            <Optim>0</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define></Define>
               <Undefine></Undefine>
-              <IncludePath>..\System\Config;..\System\Include;..\System\Csp\inc;..\App;..\System\Hal</IncludePath>
+              <IncludePath>..\System\Config;..\System\Include;..\System\Csp\inc;..\App;..\System\Hal;..\Device;..\System\MainLoop</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -407,12 +407,12 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>App</GroupName>
+          <GroupName>Main</GroupName>
           <Files>
             <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\App\main.c</FilePath>
+              <FilePath>..\System\MainLoop\main.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -428,6 +428,21 @@
               <FileName>HalUart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\System\Hal\HalUart.c</FilePath>
+            </File>
+            <File>
+              <FileName>HalI2C.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\System\Hal\HalI2C.c</FilePath>
+            </File>
+            <File>
+              <FileName>HalTimer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\System\Hal\HalTimer.c</FilePath>
+            </File>
+            <File>
+              <FileName>HalADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\System\Hal\HalADC.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -548,6 +563,31 @@
               <FileName>misc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\System\Csp\src\misc.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Dev</GroupName>
+          <Files>
+            <File>
+              <FileName>DevComm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Device\DevComm.c</FilePath>
+            </File>
+            <File>
+              <FileName>DevGPIO.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Device\DevGPIO.c</FilePath>
+            </File>
+            <File>
+              <FileName>DevTimer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Device\DevTimer.c</FilePath>
+            </File>
+            <File>
+              <FileName>DevADC.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Device\DevADC.c</FilePath>
             </File>
           </Files>
         </Group>
